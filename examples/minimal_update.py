@@ -1,27 +1,35 @@
-#!/usr/bin/env python3
-"""
-Minimal single-cell update example.
-Run from the repository root:
+# Copyright (C) 2026 Bob Kowalski — GPL-2.0 (see LICENSE at the repository root)
 
-    python examples/minimal_update.py
-"""
+"""Minimal example: one Arche-Cell update step.
 
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "python"))
+Uses reduced demo parameters (W=8, T=4) for readability; the paper's
+reference configuration is W=64, T=8. Design-stage illustration only.
+"""
 
 import numpy as np
+
 from arche_cell.core import ArcheCell, compute_xi
 
-def main():
-    cell = ArcheCell(W=8, T=4, lambda_=1.0, mu=1.0, rng=np.random.default_rng(0))
-    print("Initial state :", "".join(map(str, cell.s)))
-    print("Initial Ξ     :", compute_xi(cell.s))
 
-    for t in range(5):
-        valence = 0.5 * np.sin(0.7 * t)
-        new_s = cell.step(neighbour_buffers=[], valence=valence)
-        print(f"t={t}  state={''.join(map(str, new_s))}  Ξ={compute_xi(new_s)}")
+def main() -> None:
+    cell = ArcheCell(
+        W=8,
+        T=4,
+        lambda_=1.0,
+        mu=1.0,
+        nu=1.0,
+        initial_state=np.array([1, 0, 1, 1, 0, 0, 1, 0], dtype=np.uint8),
+    )
+    # Per-bit valence targets from AI-2: Valence, and a binary event map.
+    valence = np.array([0.8, -0.6, 0.4, 0.2, -0.9, 0.1, 0.7, -0.3])
+    event_map = np.array([1, 0, 1, 0, 0, 1, 1, 0], dtype=np.uint8)
+    cell.set_valence(valence)
+
+    print("initial state:", cell.state.tolist(), " Xi =", compute_xi(cell.state))
+    for tick in range(6):
+        cell.step(event_map, tick)
+        print(f"tick {tick}: state {cell.state.tolist()}  Xi = {compute_xi(cell.state)}")
+
 
 if __name__ == "__main__":
     main()
