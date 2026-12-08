@@ -1,13 +1,8 @@
-"""
-Arche-Cell reference simulation.
+# Copyright (C) 2026 Bob Kowalski — GPL-2.0 (see LICENSE at the repository root)
 
-Minimal pure-Python + NumPy implementation of the core update rule.
-Intended for verification, calibration experiments and educational use.
-Not a production FPGA model.
-"""
+"""Arche-Cell reference implementation (design-stage, November 2026 paper)."""
 
 from .core import ArcheCell, Grid, compute_xi, hamming
-from .demo import run_demo
 
-__all__ = ["ArcheCell", "Grid", "compute_xi", "hamming", "run_demo"]
-__version__ = "0.1.0"
+__all__ = ["ArcheCell", "Grid", "compute_xi", "hamming"]
+__version__ = "0.2.0"
