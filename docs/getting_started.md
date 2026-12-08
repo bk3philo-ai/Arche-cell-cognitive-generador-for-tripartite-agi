@@ -3,8 +3,8 @@
 ## 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/arche-cell.git
-cd arche-cell
+git clone https://github.com/bk3philo-ai/Arche-cell-cognitive-generador-for-tripartite-agi.git
+cd Arche-cell-cognitive-generador-for-tripartite-agi
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r src/python/requirements.txt
@@ -27,7 +27,11 @@ python -m arche_cell.demo
 
 See `src/pseudocode/arche_cell.md`. It is the authoritative algorithmic description that any language implementation should follow.
 
-## 5. Hardware path
+## 5. Read the paper
+
+The revised paper (November 2026, 32 pages) is in `paper/arche-cell.pdf`, and also on SSRN: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7212581
+
+## 6. Hardware path
 
 The Verilog file under `hardware/verilog/` is only a structural sketch. It is not synthesised. Resource and timing notes live in `hardware/constraints/notes.md`.
 
