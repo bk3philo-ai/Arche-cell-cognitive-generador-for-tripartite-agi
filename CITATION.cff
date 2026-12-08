@@ -5,16 +5,20 @@ title: "Arche-Cell: Hardware-Bound Reactive Component for Tripartite Cognitive A
 authors:
   - family-names: Kowalski
     given-names: Bob
-version: "0.1.0"
-date-released: "2026-08-19"
-license: Apache-2.0
-repository-code: "https://github.com/YOUR_USERNAME/arche-cell"
+version: "0.2.0"
+date-released: "2026-11-10"
+license: GPL-2.0
+repository-code: "https://github.com/bk3philo-ai/Arche-cell-cognitive-generador-for-tripartite-agi"
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7212581"
 abstract: >-
-  Local, memoryful, generative primitive designed for integration into larger
-  cognitive architectures. Hardware-bound actuator of a tripartite AI system
-  (AI-1, AI-2, AI-3) providing ultra-low-latency, ultra-low-power reactive control.
+  Local, memoryful, discrete-state reactive primitive designed for
+  integration into larger cognitive architectures. Hardware-bound
+  reactive layer (AI-1) of a tripartite system in which AI-2: Valence
+  supplies a per-bit target vector and AI-3: Arbiter sets goals and
+  arbitrates commands. Designed for event-based robotic vision on FPGA.
 keywords:
   - reactive control
+  - event-based vision
   - hardware acceleration
   - tripartite architecture
   - finite-state machine
@@ -28,3 +32,5 @@ references:
         given-names: Bob
     title: "The Arche-Cell: A Hardware-Bound Reactive Component for Tripartite Cognitive Architectures"
     year: 2026
+    month: 11
+    url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7212581"

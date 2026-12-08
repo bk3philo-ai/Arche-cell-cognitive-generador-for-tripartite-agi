@@ -5,7 +5,7 @@ This project is an engineering hypothesis. Contributions that increase falsifiab
 ## Preferred contributions
 
 - Correctness proofs or counter-examples for any claim in the paper
-- Complete, synthesizable RTL that meets the resource targets of Section 8
+- Complete, synthesizable RTL that meets the engineering specification of Section 9 of the paper
 - Power and latency measurements on real silicon following the benchmark protocol
 - Clean implementations in other languages that stay faithful to the pseudocode
 - Closure of any item in `open_problems/`
@@ -25,4 +25,4 @@ This project is an engineering hypothesis. Contributions that increase falsifiab
 
 ## License
 
-By submitting a contribution you agree that it will be licensed under the Apache License 2.0.
+By submitting a contribution you agree that it will be licensed under the GNU General Public License version 2 (GPL-2.0).
